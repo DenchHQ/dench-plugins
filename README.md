@@ -7,10 +7,8 @@ Two shared skills teach agents to use the Dench CLI and the remote MCP server.
 authorizes otherwise. Nothing here publishes a marketplace listing or changes
 repository visibility. Installers need access to this private repository.
 
-**MCP deployment prerequisite:** the endpoint below depends on the not-yet-merged
-[Dench MCP server PR](https://github.com/DenchHQ/dench.com/pull/1273), production
-DNS/TLS, and backend deployment. Packaging validation does **not** establish that
-the production endpoint works. CLI sign-in is independent of this deployment.
+**MCP verification:** packaging validation does **not** verify production OAuth
+or tool behavior in your client. CLI sign-in is independent of the MCP deployment.
 
 > Approved Dench workspace icon: [dench-workspace-icon.png](https://www.dench.com/logos/dench-workspace-icon.png) (1024×1024 PNG).
 > The approved base asset is provided; client-specific light/dark variants and
@@ -34,10 +32,9 @@ for the CLI skill, not remote MCP.
 ## Private installation
 
 Use authenticated Git access without embedding a token in the clone URL. Review
-the plugin files before enabling them. After PR #1 merges, `main` is the default
-install. Reviewers installing before then can select the PR ref explicitly. The
-checkout directory is named `dench`, which also matches Gemini CLI's extension
-name requirement:
+the plugin files before enabling them. Install from `main`. The checkout
+directory is named `dench`, which also matches Gemini CLI's extension name
+requirement:
 
 ```sh
 git clone --branch main https://github.com/DenchHQ/dench-plugins.git dench
@@ -218,16 +215,15 @@ for selection and safety rules.
 - `dench:read`: workspace context and rules, CRM records and metadata,
   notes/activity, tasks, memory search, approval reads, and knowledge search.
 - `dench:write`: create/update records, add notes, create/complete tasks, save
-  memory, replace workspace rules, and request approvals.
+  memory, replace workspace rules, request approvals, and delete workspace
+  data (including single or bulk CRM records, tasks, comments, objects, fields,
+  field options, and views).
 - `dench:actions`: discover connected apps and run their actions.
 - `dench:outreach`: opt-in campaign management, email sending, and inbox reads.
-  This scope is available only after a server release exposes it; Dench MCP
-  PR #1273 is adding the scope.
 - `dench:read` is required; `dench:write`, `dench:actions`, and
   `dench:outreach` are optional consent choices. Inspect the live `tools/list`
   response and each tool's live input schema to determine the capabilities
-  granted by the current server release. There are no delete or
-  approval-decision tools.
+  granted by the current server release. There are no approval-decision tools.
 - The grant is bound to one workspace. CLI sign-in does not grant MCP access and
   vice versa. Neither should bypass the other's consent.
 - **Writes can change live CRM data without a separate human-approval gate.**
@@ -259,10 +255,9 @@ the client's privacy terms.
 - Cursor's public marketplace requires an open-source plugin, so public listing
   is blocked while this repository is private. Continue to use only approved
   local/private-team installs; do not change repository visibility.
-- TODO: merge/deploy the MCP server, configure DNS/TLS, and verify OAuth discovery,
-  consent, refresh, revocation, narrowed scopes, and approval-gated actions with
-  each target client, including the desktop catalog acceptance test in
-  [docs/formats.md](docs/formats.md).
+- TODO: verify OAuth discovery, consent, refresh, revocation, narrowed scopes,
+  and approval-gated actions with each target client, including the desktop
+  catalog acceptance test in [docs/formats.md](docs/formats.md).
 - TODO: Mark's explicit authorization before any public release, repository
   visibility change, or directory submission. Do not publish this preview.
 
