@@ -32,15 +32,14 @@ and client ID metadata documents (CIMD). Request the least privilege needed:
 | Scope | Available capabilities |
 | --- | --- |
 | `dench:read` | Workspace context/rules, objects/fields, records, notes/activity, tasks, memory search, approval reads, `search` and `fetch` |
-| `dench:write` | Create/update records, add notes, create/complete tasks, save memory, replace workspace rules, request approval |
+| `dench:write` | Create/update records, add notes, create/complete tasks, save memory, replace workspace rules, request approval, delete workspace data |
 | `dench:actions` | Discover connected apps and run their actions |
 | `dench:outreach` | Opt-in campaign management, email sending, and inbox reads |
 
 `dench:read` is required; `dench:write`, `dench:actions`, and `dench:outreach`
-are optional consent choices. The outreach scope is available only after a
-server release exposes it; Dench MCP PR #1273 is adding it. Use the live
-`tools/list` response and each tool's live input schema to determine the
-capabilities granted by the current server release. Missing tools can mean
+are optional consent choices. Use the live `tools/list` response and each tool's
+live input schema to determine the capabilities granted by the current server
+release. Missing tools can mean
 missing scopes or a server version that does not expose them, not a broken
 installation. Ask the human to re-authorize when more access is genuinely needed.
 Do not bypass narrowed consent by switching credentials, clients, or the CLI.
@@ -49,6 +48,11 @@ Do not bypass narrowed consent by switching credentials, clients, or the CLI.
 
 - Read-only access is the starting point. Confirm the intended target and change
   before a mutation; CRM, memory, and rules writes have no automatic human gate.
+- Deletes are destructive and have no automatic human gate. Read first to
+  identify the exact targets, including any cascading effects, and get explicit
+  user confirmation before deleting. Batch deletes that remove the next batch
+  on each call are non-idempotent. Read back the result rather than retrying
+  blindly.
 - Before sending email or launching a campaign, obtain explicit user approval
   for the exact senders, recipients, and content. Read the live launch preview
   before launching. Never fabricate a required LinkedIn risk acknowledgement;
@@ -60,7 +64,7 @@ Do not bypass narrowed consent by switching credentials, clients, or the CLI.
 - For `approval_required`, show the returned Dench approval URL and approval ID,
   wait for the human, and check `get_approval`. Retry the original action with
   `approval_id` only after approval. Never decide an approval yourself. The server
-  deliberately provides no approval-decision or delete tools.
+  deliberately provides no approval-decision tools.
 - A timeout or upstream error does not prove a write failed. Read back state or
   ask the user before retrying non-idempotent creates/actions.
 

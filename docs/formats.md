@@ -32,14 +32,16 @@ client acceptance testing.
 ## Dench source of truth (read-only)
 
 - CLI: `DenchHQ/dench.com`, `staging` at
-  `97cee8b93850129a5863f3416da95bb95fcf79cd`: `cli/package.json`,
+  `1bdec2e2ebbf7349a2fc201507bee56df530249b`: `cli/package.json`,
   `cli/README.md`, `cli/host.ts`, `cli/session.ts`, and
   `cli/lib/command-registry.ts`. Package `@dench.com/cli` version in that source:
-  `3.11.6`; binary `dench`; Node >=20. No package version is silently pinned by
+  `3.12.37`; binary `dench`; Node >=20. No package version is silently pinned by
   the plugin: npx resolves the published default unless the user pins a version.
-- MCP: [PR 1273](https://github.com/DenchHQ/dench.com/pull/1273),
-  `feat/mcp-server` at `5e05fe222c20a20703b59e265ee73447d14bfa96`,
-  `src/lib/mcp/README.md`. This is a contract reference, not proof of deployment.
+- MCP: `DenchHQ/dench.com`, `staging` at
+  `1bdec2e2ebbf7349a2fc201507bee56df530249b`, which includes merged
+  [PR #1273](https://github.com/DenchHQ/dench.com/pull/1273):
+  `src/lib/mcp/README.md` and `src/lib/mcp/tools/deletes.ts`. This is a contract
+  reference, not proof of deployment.
 - No root LICENSE/COPYING file or package license field was found in the
   referenced CLI/root package metadata. Per the requested default, newly authored
   plugin contents use MIT. No Dench application source is redistributed here.
@@ -81,10 +83,10 @@ For each client: install privately, check both skills where supported, connect
 with browser OAuth, inspect workspace context, and use the live `tools/list`
 response and live input schemas to identify capabilities granted by the
 currently available scopes. `dench:read` is required; write, actions, and
-outreach are optional when the server release exposes them. In a disposable
-workspace, explicitly consent only to needed scopes, perform a CRM write/readback
-and approval-gated action if permitted, and verify grant revocation. Do not
-create/delete production data as a packaging test.
+outreach are optional consent choices. In a disposable workspace, explicitly
+consent only to needed scopes, perform a CRM write/readback and approval-gated
+action if permitted, and verify grant revocation. Do not create/delete
+production data as a packaging test.
 
 ### Desktop catalog acceptance (manual release gate)
 
